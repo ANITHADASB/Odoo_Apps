@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_st_dashboard_board_user,st.dashboard.board.user,model_st_dashboard_board,group_st_dashboard_user,1,0,0,0
+access_st_dashboard_board_manager,st.dashboard.board.manager,model_st_dashboard_board,group_st_dashboard_manager,1,1,1,1
+access_st_dashboard_item_user,st.dashboard.item.user,model_st_dashboard_item,group_st_dashboard_user,1,0,0,0
+access_st_dashboard_item_manager,st.dashboard.item.manager,model_st_dashboard_item,group_st_dashboard_manager,1,1,1,1
+access_st_dashboard_todo_user,st.dashboard.todo.user,model_st_dashboard_todo,group_st_dashboard_user,1,1,1,1
+access_st_dashboard_todo_manager,st.dashboard.todo.manager,model_st_dashboard_todo,group_st_dashboard_manager,1,1,1,1
+access_st_dashboard_duplicate_wizard,st.dashboard.duplicate.wizard,model_st_dashboard_duplicate_wizard,group_st_dashboard_manager,1,1,1,1
+access_st_dashboard_import_wizard,st.dashboard.import.wizard,model_st_dashboard_import_wizard,group_st_dashboard_manager,1,1,1,1

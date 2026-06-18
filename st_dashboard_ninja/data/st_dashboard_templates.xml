@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Sales Dashboard -->
+    <record id="st_dashboard_sales_board" model="st.dashboard.board">
+        <field name="name">Sales Dashboard</field>
+        <field name="menu_name">Sales Overview</field>
+        <field name="parent_menu_id" ref="st_dashboard_root_menu"/>
+        <field name="sequence">10</field>
+        <field name="theme">ocean</field>
+        <field name="date_filter">this_month</field>
+        <field name="refresh_interval">60000</field>
+        <field name="description">Overview of sales orders, revenue and top customers.</field>
+    </record>
+
+    <record id="st_dashboard_sales_tile_orders" model="st.dashboard.item">
+        <field name="name">Sales Orders</field>
+        <field name="board_id" ref="st_dashboard_sales_board"/>
+        <field name="sequence">10</field>
+        <field name="item_type">tile</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain">[('state', 'in', ['sale', 'done'])]</field>
+        <field name="date_field_id" ref="sale.field_sale_order__date_order"/>
+        <field name="aggregate">count</field>
+        <field name="compare_previous" eval="True"/>
+        <field name="tile_icon">fa-shopping-cart</field>
+        <field name="tile_bg_color">#3b82f6</field>
+        <field name="default_layout">{"x": 0, "y": 0, "w": 3, "h": 2}</field>
+    </record>
+
+    <record id="st_dashboard_sales_tile_revenue" model="st.dashboard.item">
+        <field name="name">Total Revenue</field>
+        <field name="board_id" ref="st_dashboard_sales_board"/>
+        <field name="sequence">20</field>
+        <field name="item_type">tile</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain">[('state', 'in', ['sale', 'done'])]</field>
+        <field name="date_field_id" ref="sale.field_sale_order__date_order"/>
+        <field name="measure_field_id" ref="sale.field_sale_order__amount_total"/>
+        <field name="aggregate">sum</field>
+        <field name="compare_previous" eval="True"/>
+        <field name="tile_icon">fa-money</field>
+        <field name="tile_bg_color">#22c55e</field>
+        <field name="default_layout">{"x": 3, "y": 0, "w": 3, "h": 2}</field>
+    </record>
+
+    <record id="st_dashboard_sales_tile_quotations" model="st.dashboard.item">
+        <field name="name">Quotations</field>
+        <field name="board_id" ref="st_dashboard_sales_board"/>
+        <field name="sequence">30</field>
+        <field name="item_type">tile</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain">[('state', 'in', ['draft', 'sent'])]</field>
+        <field name="date_field_id" ref="sale.field_sale_order__date_order"/>
+        <field name="aggregate">count</field>
+        <field name="tile_icon">fa-file-text-o</field>
+        <field name="tile_bg_color">#f59e0b</field>
+        <field name="default_layout">{"x": 6, "y": 0, "w": 3, "h": 2}</field>
+    </record>
+
+    <record id="st_dashboard_sales_tile_avg" model="st.dashboard.item">
+        <field name="name">Average Order Value</field>
+        <field name="board_id" ref="st_dashboard_sales_board"/>
+        <field name="sequence">40</field>
+        <field name="item_type">tile</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain">[('state', 'in', ['sale', 'done'])]</field>
+        <field name="date_field_id" ref="sale.field_sale_order__date_order"/>
+        <field name="measure_field_id" ref="sale.field_sale_order__amount_total"/>
+        <field name="aggregate">avg</field>
+        <field name="tile_icon">fa-line-chart</field>
+        <field name="tile_bg_color">#8b5cf6</field>
+        <field name="default_layout">{"x": 9, "y": 0, "w": 3, "h": 2}</field>
+    </record>
+
+    <record id="st_dashboard_sales_chart_monthly" model="st.dashboard.item">
+        <field name="name">Revenue by Month</field>
+        <field name="board_id" ref="st_dashboard_sales_board"/>
+        <field name="sequence">50</field>
+        <field name="item_type">area_chart</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain">[('state', 'in', ['sale', 'done'])]</field>
+        <field name="date_field_id" ref="sale.field_sale_order__date_order"/>
+        <field name="date_filter">this_year</field>
+        <field name="measure_field_id" ref="sale.field_sale_order__amount_total"/>
+        <field name="aggregate">sum</field>
+        <field name="group_by_field_id" ref="sale.field_sale_order__date_order"/>
+        <field name="group_by_interval">month</field>
+        <field name="default_layout">{"x": 0, "y": 2, "w": 8, "h": 4}</field>
+    </record>
+
+    <record id="st_dashboard_sales_chart_customers" model="st.dashboard.item">
+        <field name="name">Top Customers</field>
+        <field name="board_id" ref="st_dashboard_sales_board"/>
+        <field name="sequence">60</field>
+        <field name="item_type">horizontal_bar</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain">[('state', 'in', ['sale', 'done'])]</field>
+        <field name="date_field_id" ref="sale.field_sale_order__date_order"/>
+        <field name="measure_field_id" ref="sale.field_sale_order__amount_total"/>
+        <field name="aggregate">sum</field>
+        <field name="group_by_field_id" ref="sale.field_sale_order__partner_id"/>
+        <field name="record_limit">10</field>
+        <field name="default_layout">{"x": 8, "y": 2, "w": 4, "h": 4}</field>
+    </record>
+
+    <record id="st_dashboard_sales_list_orders" model="st.dashboard.item">
+        <field name="name">Recent Sales Orders</field>
+        <field name="board_id" ref="st_dashboard_sales_board"/>
+        <field name="sequence">70</field>
+        <field name="item_type">list_view</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="domain">[('state', 'in', ['sale', 'done'])]</field>
+        <field name="date_field_id" ref="sale.field_sale_order__date_order"/>
+        <field name="list_field_ids" eval="[(6, 0, [
+            ref('sale.field_sale_order__name'),
+            ref('sale.field_sale_order__partner_id'),
+            ref('sale.field_sale_order__amount_total'),
+            ref('sale.field_sale_order__state'),
+        ])]"/>
+        <field name="record_limit">8</field>
+        <field name="default_layout">{"x": 0, "y": 6, "w": 12, "h": 3}</field>
+    </record>
+
+    <!-- CRM Dashboard -->
+    <record id="st_dashboard_crm_board" model="st.dashboard.board">
+        <field name="name">CRM Dashboard</field>
+        <field name="menu_name">CRM Overview</field>
+        <field name="parent_menu_id" ref="st_dashboard_root_menu"/>
+        <field name="sequence">20</field>
+        <field name="theme">corporate</field>
+        <field name="date_filter">this_month</field>
+        <field name="refresh_interval">120000</field>
+        <field name="description">Pipeline overview, leads and opportunities tracking.</field>
+    </record>
+
+    <record id="st_dashboard_crm_tile_leads" model="st.dashboard.item">
+        <field name="name">Total Leads</field>
+        <field name="board_id" ref="st_dashboard_crm_board"/>
+        <field name="sequence">10</field>
+        <field name="item_type">tile</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'lead')]</field>
+        <field name="date_field_id" ref="crm.field_crm_lead__create_date"/>
+        <field name="aggregate">count</field>
+        <field name="compare_previous" eval="True"/>
+        <field name="tile_icon">fa-user-plus</field>
+        <field name="tile_bg_color">#06b6d4</field>
+        <field name="default_layout">{"x": 0, "y": 0, "w": 3, "h": 2}</field>
+    </record>
+
+    <record id="st_dashboard_crm_tile_opportunities" model="st.dashboard.item">
+        <field name="name">Opportunities</field>
+        <field name="board_id" ref="st_dashboard_crm_board"/>
+        <field name="sequence">20</field>
+        <field name="item_type">tile</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+        <field name="date_field_id" ref="crm.field_crm_lead__create_date"/>
+        <field name="aggregate">count</field>
+        <field name="tile_icon">fa-briefcase</field>
+        <field name="tile_bg_color">#6366f1</field>
+        <field name="default_layout">{"x": 3, "y": 0, "w": 3, "h": 2}</field>
+    </record>
+
+    <record id="st_dashboard_crm_tile_revenue" model="st.dashboard.item">
+        <field name="name">Expected Revenue</field>
+        <field name="board_id" ref="st_dashboard_crm_board"/>
+        <field name="sequence">30</field>
+        <field name="item_type">tile</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity'), ('probability', '>', 0)]</field>
+        <field name="date_field_id" ref="crm.field_crm_lead__create_date"/>
+        <field name="measure_field_id" ref="crm.field_crm_lead__expected_revenue"/>
+        <field name="aggregate">sum</field>
+        <field name="compare_previous" eval="True"/>
+        <field name="tile_icon">fa-dollar</field>
+        <field name="tile_bg_color">#22c55e</field>
+        <field name="default_layout">{"x": 6, "y": 0, "w": 3, "h": 2}</field>
+    </record>
+
+    <record id="st_dashboard_crm_tile_won" model="st.dashboard.item">
+        <field name="name">Won Deals</field>
+        <field name="board_id" ref="st_dashboard_crm_board"/>
+        <field name="sequence">40</field>
+        <field name="item_type">tile</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity'), ('probability', '=', 100)]</field>
+        <field name="date_field_id" ref="crm.field_crm_lead__date_closed"/>
+        <field name="aggregate">count</field>
+        <field name="tile_icon">fa-trophy</field>
+        <field name="tile_bg_color">#eab308</field>
+        <field name="default_layout">{"x": 9, "y": 0, "w": 3, "h": 2}</field>
+    </record>
+
+    <record id="st_dashboard_crm_chart_stage" model="st.dashboard.item">
+        <field name="name">Pipeline by Stage</field>
+        <field name="board_id" ref="st_dashboard_crm_board"/>
+        <field name="sequence">50</field>
+        <field name="item_type">funnel_chart</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[('type', '=', 'opportunity')]</field>
+        <field name="measure_field_id" ref="crm.field_crm_lead__expected_revenue"/>
+        <field name="aggregate">sum</field>
+        <field name="group_by_field_id" ref="crm.field_crm_lead__stage_id"/>
+        <field name="default_layout">{"x": 0, "y": 2, "w": 6, "h": 4}</field>
+    </record>
+
+    <record id="st_dashboard_crm_chart_source" model="st.dashboard.item">
+        <field name="name">Leads by Source</field>
+        <field name="board_id" ref="st_dashboard_crm_board"/>
+        <field name="sequence">60</field>
+        <field name="item_type">pie_chart</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain">[]</field>
+        <field name="date_field_id" ref="crm.field_crm_lead__create_date"/>
+        <field name="aggregate">count</field>
+        <field name="group_by_field_id" ref="crm.field_crm_lead__source_id"/>
+        <field name="default_layout">{"x": 6, "y": 2, "w": 6, "h": 4}</field>
+    </record>
+
+    <record id="st_dashboard_crm_todo" model="st.dashboard.item">
+        <field name="name">Sales Follow-ups</field>
+        <field name="board_id" ref="st_dashboard_crm_board"/>
+        <field name="sequence">70</field>
+        <field name="item_type">todo</field>
+        <field name="default_layout">{"x": 0, "y": 6, "w": 12, "h": 3}</field>
+    </record>
+
+    <record id="st_dashboard_crm_todo_1" model="st.dashboard.todo">
+        <field name="item_id" ref="st_dashboard_crm_todo"/>
+        <field name="name">Follow up hot leads</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="st_dashboard_crm_todo_2" model="st.dashboard.todo">
+        <field name="item_id" ref="st_dashboard_crm_todo"/>
+        <field name="name">Review pipeline stages</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="st_dashboard_crm_todo_3" model="st.dashboard.todo">
+        <field name="item_id" ref="st_dashboard_crm_todo"/>
+        <field name="name">Update opportunity forecasts</field>
+        <field name="sequence">30</field>
+    </record>
+
+</odoo>

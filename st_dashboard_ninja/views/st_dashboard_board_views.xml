@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_st_dashboard_board_tree" model="ir.ui.view">
+        <field name="name">st.dashboard.board.tree</field>
+        <field name="model">st.dashboard.board</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="menu_name"/>
+                <field name="item_count"/>
+                <field name="theme"/>
+                <field name="active"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_st_dashboard_board_form" model="ir.ui.view">
+        <field name="name">st.dashboard.board.form</field>
+        <field name="model">st.dashboard.board</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard Board">
+                <header>
+                    <button name="action_open_dashboard" type="object" string="Open Dashboard" class="btn-primary"/>
+                    <button name="action_duplicate_board" type="object" string="Duplicate"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_open_dashboard" icon="fa-tachometer">
+                            <field name="item_count" widget="statinfo" string="Items"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Dashboard Name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Menu">
+                            <field name="menu_name"/>
+                            <field name="parent_menu_id"/>
+                            <field name="sequence"/>
+                            <field name="group_ids" widget="many2many_tags"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Display">
+                            <field name="theme"/>
+                            <field name="refresh_interval"/>
+                            <field name="edit_mode"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Default Date Filter">
+                        <group>
+                            <field name="date_filter"/>
+                            <field name="date_from" invisible="date_filter != 'custom'" required="date_filter == 'custom'"/>
+                            <field name="date_to" invisible="date_filter != 'custom'" required="date_filter == 'custom'"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Dashboard description..."/>
+                    <notebook>
+                        <page string="Dashboard Items" name="items">
+                            <field name="item_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="item_type"/>
+                                    <field name="model_id"/>
+                                    <field name="date_field_id"/>
+                                    <field name="date_filter"/>
+                                    <field name="aggregate"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Layout" name="layout">
+                            <field name="grid_config" widget="text"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_st_dashboard_board" model="ir.actions.act_window">
+        <field name="name">Dashboard Boards</field>
+        <field name="res_model">st.dashboard.board</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first interactive dashboard</p>
+            <p>Design KPI tiles, charts, lists and to-do items with drag-and-drop layout.</p>
+        </field>
+    </record>
+
+    <menuitem id="st_dashboard_boards_menu"
+              name="Dashboard Boards"
+              parent="st_dashboard_config_menu"
+              action="action_st_dashboard_board"
+              sequence="10"/>
+</odoo>
