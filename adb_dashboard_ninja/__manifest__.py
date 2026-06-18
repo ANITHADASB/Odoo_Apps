@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ADB Dashboard Ninja',
-    'version': '18.0.1.0.1',
+    'version': '18.0.1.0.2',
     'summary': 'Interactive drag-and-drop business dashboards with charts, KPI tiles, and real-time data',
     'author': 'Anitha Das B.',
     'description': """
@@ -24,6 +24,8 @@ Features
 * Predefined Sales and CRM starter dashboards
     """,
     'category': 'Productivity',
+    'currency': 'USD',
+    'price': 150.0,
     'depends': ['base', 'web', 'bus', 'sale', 'crm'],
     'data': [
         'security/adb_dashboard_security.xml',
