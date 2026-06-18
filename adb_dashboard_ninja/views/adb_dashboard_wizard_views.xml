@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_adb_dashboard_duplicate_wizard" model="ir.ui.view">
+        <field name="name">adb.dashboard.duplicate.wizard.form</field>
+        <field name="model">adb.dashboard.duplicate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Duplicate Dashboard">
+                <group>
+                    <field name="board_id" readonly="1"/>
+                    <field name="new_name"/>
+                    <field name="new_menu_name"/>
+                    <field name="copy_items"/>
+                </group>
+                <footer>
+                    <button name="action_duplicate" type="object" string="Duplicate" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_adb_dashboard_import_wizard" model="ir.ui.view">
+        <field name="name">adb.dashboard.import.wizard.form</field>
+        <field name="model">adb.dashboard.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Dashboard">
+                <group>
+                    <field name="file_data" filename="file_name"/>
+                    <field name="file_name" invisible="1"/>
+                    <field name="menu_name"/>
+                    <field name="parent_menu_id"/>
+                </group>
+                <footer>
+                    <button name="action_import" type="object" string="Import" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_adb_dashboard_import" model="ir.actions.act_window">
+        <field name="name">Import Dashboard</field>
+        <field name="res_model">adb.dashboard.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="adb_dashboard_import_menu"
+              name="Import Dashboard"
+              parent="adb_dashboard_config_menu"
+              action="action_adb_dashboard_import"
+              sequence="20"/>
+</odoo>

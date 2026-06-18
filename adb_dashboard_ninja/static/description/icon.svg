@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="ADB Dashboard Ninja">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg)"/>
+  <rect x="48" y="52" width="72" height="56" rx="10" fill="#ffffff" opacity="0.95"/>
+  <rect x="136" y="52" width="72" height="56" rx="10" fill="#ffffff" opacity="0.95"/>
+  <rect x="48" y="124" width="72" height="80" rx="10" fill="#ffffff" opacity="0.95"/>
+  <rect x="136" y="124" width="72" height="80" rx="10" fill="#ffffff" opacity="0.95"/>
+  <rect x="62" y="92" width="10" height="28" rx="3" fill="#1e40af"/>
+  <rect x="78" y="78" width="10" height="42" rx="3" fill="#2563eb"/>
+  <rect x="94" y="66" width="10" height="54" rx="3" fill="#f59e0b"/>
+  <circle cx="172" cy="80" r="18" fill="none" stroke="#1e40af" stroke-width="8"/>
+  <path d="M172 62 A18 18 0 0 1 186 86 L172 80 Z" fill="#f59e0b"/>
+  <polyline points="152,176 168,148 184,160 200,132" fill="none" stroke="#1e40af" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="176" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#1e40af">KPI</text>
+</svg>

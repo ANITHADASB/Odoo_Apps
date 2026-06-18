@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="adb_dashboard_root_menu"
+              name="Dashboards"
+              sequence="5"
+              web_icon="adb_dashboard_ninja,static/description/icon.png"
+              groups="adb_dashboard_ninja.group_adb_dashboard_user"/>
+
+    <menuitem id="adb_dashboard_config_menu"
+              name="Configuration"
+              parent="adb_dashboard_root_menu"
+              sequence="100"
+              groups="adb_dashboard_ninja.group_adb_dashboard_manager"/>
+</odoo>

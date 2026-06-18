@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_adb_dashboard_board_user,adb.dashboard.board.user,model_adb_dashboard_board,group_adb_dashboard_user,1,0,0,0
+access_adb_dashboard_board_manager,adb.dashboard.board.manager,model_adb_dashboard_board,group_adb_dashboard_manager,1,1,1,1
+access_adb_dashboard_item_user,adb.dashboard.item.user,model_adb_dashboard_item,group_adb_dashboard_user,1,0,0,0
+access_adb_dashboard_item_manager,adb.dashboard.item.manager,model_adb_dashboard_item,group_adb_dashboard_manager,1,1,1,1
+access_adb_dashboard_todo_user,adb.dashboard.todo.user,model_adb_dashboard_todo,group_adb_dashboard_user,1,1,1,1
+access_adb_dashboard_todo_manager,adb.dashboard.todo.manager,model_adb_dashboard_todo,group_adb_dashboard_manager,1,1,1,1
+access_adb_dashboard_duplicate_wizard,adb.dashboard.duplicate.wizard,model_adb_dashboard_duplicate_wizard,group_adb_dashboard_manager,1,1,1,1
+access_adb_dashboard_import_wizard,adb.dashboard.import.wizard,model_adb_dashboard_import_wizard,group_adb_dashboard_manager,1,1,1,1
